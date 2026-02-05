@@ -1,0 +1,22 @@
+services:
+  my-debian-os-01:
+    build: .
+    image: my-debian-os
+    container_name: my-debian-os-01
+    environment:
+    - "TZ=Asia/Bangkok"
+    tty: true
+    volumes:
+    - ./data:/data
+    networks:
+      my-debian-network:
+        ipv4_address: 10.1.253.2
+
+
+networks:
+  my-debian-network:
+    driver: bridge
+    ipam:
+      driver: default
+      config:
+      - subnet: 10.1.253.0/24
